@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -243,6 +243,12 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 - **Load cell:** the same bar is sold for 5 and 10 kg, which reads small amounts better. Change `SCALE_COUNTS_PER_GRAM` in [`config.h`](firmware/pantry_scale/config.h) as written there. The bar's rating has to cover the container as well, with some to spare. It also needs its own check of the stop screw, because each rating bends by a different amount.
 - **Program:** the settings and the numbers below them in `config.h` are all that differs between our scales. `container_math.h` and `load_cells.h` stay as they are.
 
+## Packaging
+
+![The open box from above, with the pantry scale and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 360 x 305 x 115 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** everything on real hardware. Start with the load cell's size and threads, the setting of the stop screw, the fit of the snap-out pack, the current while asleep, the radio range from inside a kitchen, and the drift over some weeks with a full container on it.
@@ -275,6 +281,7 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 | [`hardware`](hardware) | STL, 3MF, STEP and source files. [`pcb`](hardware/pcb) is the circuit board |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
