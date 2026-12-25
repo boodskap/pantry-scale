@@ -99,10 +99,16 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 | Load cell white | HX711 A− |
 | Cable shield | HX711 E−, in the wall unit only |
 | HX711 VCC, GND, DT, SCK | XIAO 3V3, GND, D6, D7 |
-| Push button | XIAO D0 and GND |
+| Push button | XIAO D0 (**cut its pin first**, see below) and GND |
 | Cell + and − | TP4056 B+ and B− |
 | TP4056 OUT+ and OUT− | Contacts in the pack's cover |
 | Contacts in the case | XIAO BAT+ and BAT− pads |
+
+**Before you join the XIAO and the radio board, cut off pin D0:**
+
+1. D0 is the first pin on the left, with the USB socket at the top. Cut it flush with its black strip, so that it cannot enter the radio board. If the pin strip is not soldered yet, pull that one pin out of it instead. By Seeed's board files, the radio board has its own resistor and button on D0.
+2. Solder the button's wire to D0 on the XIAO itself.
+3. Join the boards. With no battery and no USB connected, measure between D0 and 3V3. The meter must not show about 10 kΩ. If it does, the pin still touches the radio board.
 
 - **Wire colours differ between makers.** Go by the seller's data sheet. Swapped green and white wires do no harm, because the calibration notices it.
 - On some HX711 boards E− is not joined to GND. Check with a meter, and join them if needed.
@@ -120,7 +126,7 @@ The program loads from the Arduino IDE over USB-C, with the lid off. **Fit the a
 
 ## Assembly
 
-1. Solder the electronics and test them on the table first. Power the board from USB for this, not from the battery.
+1. Cut pin D0 and check it with a meter, as described under [Wiring](#wiring). Then solder the electronics and test them on the table. Power the board from USB for this, not from the battery.
 2. **The load cell onto the base.** Lay the end with the M5 threads on a spacer, over the two large holes of the base, with the wires on the side of the window in the channel. Which way the arrow on the load cell points does not matter here, because the calibration takes care of it. Put the two M5 screws with their washers in from below and tighten them well by hand. The other end must hang free.
 3. **The cable.** Join the load cell's wires to the cable and cover every joint with heat-shrink. Lead the wires out through the window in the channel, and lay the cable in the slot. Pull a cable tie tight around it through the two small holes, so that a tug does not reach the joints. Nothing may stand up and touch the top.
 4. **The top.** Lay the second spacer on the free end, and set the top over it. Put the two M4 screws with their wide washers in from above. The gap around the edge should be the same everywhere.
