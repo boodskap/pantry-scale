@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -49,7 +49,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,430** for the electronics and the battery, plus about ₹1,240 for the printed parts, screws and feet, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates. Check price and stock before you order.
+About **₹2,430** for the electronics and the battery, plus about ₹1,260 for the printed parts, screws and feet, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates. Check price and stock before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -64,10 +64,11 @@ About **₹2,430** for the electronics and the battery, plus about ₹1,240 for 
 | PETG filament, about 1,050 g | | 1,050 (est.) |
 | For the load cell: M5 × 20 mm pan head with ordinary washer (2), M4 × 20 mm pan head with 12 mm washer (2), M4 × 12 mm pan head (1, the stop screw) | | 40 (est.) |
 | For the wall unit: M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 40 (est.) |
+| For the wall: 4 mm pan head screws (2) and 3.5 mm countersunk screws (2), with plugs | | 20 (est.) |
 | Rubber feet, stick-on, 12 mm wide and 3 mm high | 8 | 60 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
 
-You also need a soldering iron, a multimeter, two wall screws, and an unopened packet of known weight, such as 5 kg of rice.
+You also need a soldering iron, a multimeter, and an unopened packet of known weight, such as 5 kg of rice.
 
 ## Printing
 
@@ -115,6 +116,42 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 - Before you glue the magnetic contacts, check that plus meets plus and that the halves attract each other.
 - The BAT pads are under the XIAO. Solder them before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above and the HX711 board, because the HX711 chip sits on it. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Files:** [`hardware/pcb`](hardware/pcb) is a KiCad 9 project. [`fabrication`](hardware/pcb/fabrication) holds the Gerber files for the board maker, the parts list, the placement file, the [schematic](hardware/pcb/fabrication/pantry_scale_schematic.pdf), the assembly drawing and the reports of the rule checks.
+
+**To order:** 2 layers, 1.6 mm thick, 65 × 29 mm, lead-free finish. Fill in the shop's part numbers yourself, and look at the maker's preview for each part's direction. You solder the sockets and the two radio boards by hand.
+
+**Check first:** the HX711 circuit follows the usual one of the bought boards. We have not compared it with the maker's data sheet, so please do, and check the pin order of the SS8550 you buy (1 B, 2 E, 3 C). Measure your radio kit too: the height of its sockets (8.5 mm) and the thickness of its boards (1.2 mm) are our estimates.
+
+| Plug | For |
+|---|---|
+| J1, JST PH, 2 pins | Battery contacts in the case, + and − |
+| J2, JST XH, 4 pins | Load cell: E+ red, E− black and the cable's shield, A− white, A+ green |
+| J3, JST XH, 2 pins | Push button |
+
+**Put it together**
+
+1. Solder the small parts, or have the board maker do it. Then solder the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Leave its D0 pin whole, because this board does not join it to the radio board. Put the XIAO on with the two wires through the inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them to 2 mm or less.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery goes near it, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only at first, and load the program. The USB socket cannot be reached once the board is in the case.
+6. Screw the case to the wall and fit the button. Lead the load cell's cable and the battery contacts' wires in, and put their plugs on.
+7. Screw the board onto the three posts with **M2 × 5 mm** screws. A longer screw can come through the case.
+8. With USB off, check the polarity of the battery plug with a meter, then push the plugs in. The board has a transistor against a swapped battery, but do not rely on it.
+
+**What differs from the wired version:** no pin is cut, and the load cell gets a steady 3.1 V in place of what the bought HX711 board gives. Calibrate again if you change from one to the other. The same printed case fits both.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C, with the lid off. **Fit the antenna before you power the radio.**
@@ -126,19 +163,19 @@ The program loads from the Arduino IDE over USB-C, with the lid off. **Fit the a
 
 ## Assembly
 
-1. Cut pin D0 and check it with a meter, as described under [Wiring](#wiring). Then solder the electronics and test them on the table. Power the board from USB for this, not from the battery.
+1. Without the circuit board, cut pin D0 and check it with a meter, as described under [Wiring](#wiring). Then solder the electronics and test them on the table. Power the board from USB for this, not from the battery.
 2. **The load cell onto the base.** Lay the end with the M5 threads on a spacer, over the two large holes of the base, with the wires on the side of the window in the channel. Which way the arrow on the load cell points does not matter here, because the calibration takes care of it. Put the two M5 screws with their washers in from below and tighten them well by hand. The other end must hang free.
 3. **The cable.** Join the load cell's wires to the cable and cover every joint with heat-shrink. Lead the wires out through the window in the channel, and lay the cable in the slot. Pull a cable tie tight around it through the two small holes, so that a tug does not reach the joints. Nothing may stand up and touch the top.
 4. **The top.** Lay the second spacer on the free end, and set the top over it. Put the two M4 screws with their wide washers in from above. The gap around the edge should be the same everywhere.
 5. **The stop screw.** Turn the M4 × 12 screw into the small hole in the base from below, slowly and gently, just until it touches the load cell. Then turn it back by three quarters of a turn, which leaves about half a millimetre. It catches the load cell if somebody leans on the scale.
 6. **The feet.** Stick four feet in the shallow seats near the middle and four under the corners.
-7. Put the HX711 board, the radio and the button into the case, and the antenna along the inside of the outer wall. Lead the cable in from below and tie it inside. Finish all soldering before the battery goes in.
+7. **The wall unit.** Screw the empty case to the wall or the side of a cupboard with four screws, the cable hole downward: two pan head screws in the holes behind the pack, and two countersunk screws at the ends of the lower bay. With only two screws a pull can crack the case. Keep it away from the stove and the sink, and outside a metal cupboard, which would block the radio.
+8. Put in the button, then the HX711 board and the radio, and the antenna along the inside of the outer wall. The HX711 board lies on the small posts: fix it with foam tape that does not conduct. With the [circuit board](#circuit-board), that board takes the place of both. Lead the cable in from below and tie it inside. Finish all soldering before the battery goes in.
 
 ![The wall unit with its lid off](docs/images/wall_unit_open.png)
 
-8. **The battery pack.** Fix the charger board and the contacts in the shell and the cover. **Check plus and minus with a meter before the cell is connected:** plugs on these cells are not all wired alike. If a plug has to be changed, cut and join one wire at a time, so that the bare ends cannot touch. Then put in the cell and close the cover with three screws.
-9. With the meter, check that plus on the pack meets plus in the case.
-10. Screw the case to the wall or the side of a cupboard, through the two holes behind the pack, with the cable leaving downward. Keep it away from the stove and the sink, and outside a metal cupboard, which would block the radio. Put the lid on, then snap in the pack.
+9. **The battery pack.** Fix the charger board and the contacts in the shell and the cover. **Check plus and minus with a meter before the cell is connected:** plugs on these cells are not all wired alike. If a plug has to be changed, cut and join one wire at a time, so that the bare ends cannot touch. Then put in the cell and close the cover with three screws.
+10. With the meter, check that plus on the pack meets plus in the case. Put the lid on, then snap in the pack.
 11. When the scale works, fix the stop screw with a drop of silicone, and glue the two round covers over the screws in the top.
 
 **To take the pack out,** press the button at its end toward the pack and lift that end.
@@ -192,7 +229,7 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 - **15 kg at most, with the container.** We set this limit during the design, and tested the printed parts for it by simulation: solid PETG at 40 °C, with the load on for 10 years. The factors were about 2.1 for the top and 2.2 for the base. For all 15 kg on one edge for a short time it was 2.3 for the top, and for the base we have only a rough estimate of about 2.2. The screws, the load cell, drops and knocks were not simulated. A poor print is weaker. Look at the plastic now and then, and replace it if you see a crack.
 - **Do not stand on it,** and do not use it as a step.
 - **It can tip.** Set the container down in the middle. The feet stand 160 mm apart, so a container that is wider than the scale, or tall and narrow, tips more easily than on the bare shelf. Use a firm, flat shelf that carries the weight, at a height where a falling container cannot hit someone, and out of reach of small children.
-- **Do not pull or hang anything on the battery pack.** By simulation, its latch, tabs and slots hold a pull of 20 N (about 2 kg) with factors of 2.4 to 3.0, but a poor print can break at that load. Drops and wear of the latch were not simulated.
+- **Do not pull or hang anything on the battery pack.** By simulation, its latch, tabs and slots hold a pull of 20 N (about 2 kg) with factors of 2.3 to 2.9, but a poor print can break at that load. Print one pack first and try the latch. Drops and wear of the latch were not simulated.
 - **Not for direct contact with food.** Printed plastic has gaps that cannot be cleaned well. Keep food in its container. Wipe the scale with a damp cloth, and do not put it in water.
 - **Keep the gap clear.** Flour, a cable or a wall that touches the top changes the reading. Leave a finger's width all around.
 - **Accuracy.** We expect 20 to 50 g, but have not measured it. Load cells drift with temperature and under a constant load. If the empty scale no longer reads close to 0, set the zero again.
@@ -216,7 +253,7 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 - Use a load cell with a data sheet, and correct for temperature.
 - Replace the stop screw that is set by hand with a stop that is right from the factory.
 - Let one wall unit serve several scales, because a pantry has more than one container.
-- Use one circuit board in place of the XIAO, the HX711 board and the charger board, and a rated connector in place of the magnetic contacts.
+- Put everything on one board with its own certified radio module, in place of the XIAO, the LoRa board and the charger board, and use a rated connector in place of the magnetic contacts.
 - Give each unit its own key at the factory. One shared `LINK_KEY` is only for a prototype.
 - Add an update over the radio, and a test jig that sets the zero and calibrates each unit.
 - Test for tipping, drops, spills, flour, cockroaches and thousands of times lifting the container.
@@ -235,7 +272,7 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 |---|---|
 | [`firmware/pantry_scale`](firmware/pantry_scale) | The program. `pantry_scale.ino`, `container_math.h` and `load_cells.h` are about the scale. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF, STEP and source files |
+| [`hardware`](hardware) | STL, 3MF, STEP and source files. [`pcb`](hardware/pcb) is the circuit board |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
