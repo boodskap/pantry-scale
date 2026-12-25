@@ -1,0 +1,204 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "scale.base": "teal",
+  "scale.top": "white",
+  "scale.bar": "steel",
+  "scale.feet": "rubber",
+  "scale.inner_a": "rubber",
+  "scale.inner_b": "rubber",
+  "scale.plug_*": "blue",
+  "scale.catch": "metal",
+  "scale.*_spacer": "orange",
+  "jar": "frame",
+  "food": "cream",
+  "jar_lid": "blue",
+  "scale.case": "white",
+  "scale.lid": "white",
+  "scale.pack": "blue",
+  "scale.cover": "teal",
+  "scale.cell": "lipo",
+  "scale.charger": "board",
+  "scale.converter": "board",
+  "scale.radio": "xiao_radio",
+  "scale.button": "red"
+ },
+ "cutaway": {
+  "cut": [
+   "scale.base",
+   "scale.top",
+   "jar",
+   "food",
+   "jar_lid",
+   "scale.low_spacer",
+   "scale.high_spacer",
+   "scale.plug_*",
+   "scale.feet",
+   "scale.inner_a",
+   "scale.inner_b",
+   "shelf"
+  ],
+  "hide": [
+   "scale.lid",
+   "scale.cover",
+   "scale.cell",
+   "scale.charger"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.12,
+   -1,
+   0.16
+  ],
+  "scene": [
+   {
+    "name": "shelf",
+    "box": [
+     420,
+     260,
+     14
+    ],
+    "at": [
+     50,
+     -16,
+     -10
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "back",
+    "box": [
+     420,
+     8,
+     330
+    ],
+    "at": [
+     50,
+     114,
+     148
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "jar": [
+    "Your container",
+    "rice, flour, dal or sugar",
+    "l"
+   ],
+   "scale.top": [
+    "Top",
+    "the container stands on it",
+    "l"
+   ],
+   "scale.bar": [
+    "Load cell",
+    "bends a little, and weighs",
+    "l"
+   ],
+   "scale.base": [
+    "Base",
+    "carries the load cell",
+    "l"
+   ],
+   "scale.catch": [
+    "Stop screw",
+    "catches an overload",
+    "r"
+   ],
+   "scale.pack": [
+    "Battery pack",
+    "snaps out to charge",
+    "r"
+   ],
+   "scale.button": [
+    "Push button",
+    "sets zero and calibrates",
+    "r"
+   ],
+   "scale.case": [
+    "Wall unit",
+    "amplifier and LoRa radio",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "scale.case",
+   "scale.lid",
+   "scale.pack",
+   "scale.cover",
+   "scale.cell",
+   "scale.charger",
+   "scale.radio",
+   "scale.converter",
+   "scale.button",
+   "jar",
+   "food",
+   "jar_lid"
+  ],
+  "view": [
+   0.5,
+   -1,
+   0.42
+  ],
+  "gap": 3,
+  "rows": [
+   [
+    "scale.plug_a",
+    "scale.plug_b"
+   ],
+   "scale.top",
+   "scale.high_spacer",
+   "scale.bar",
+   "scale.low_spacer",
+   "scale.base",
+   [
+    "scale.feet",
+    "scale.inner_a",
+    "scale.inner_b",
+    "scale.catch"
+   ]
+  ],
+  "labels": {
+   "scale.plug_b": [
+    "Screw covers",
+    "printed, 2"
+   ],
+   "scale.top": [
+    "Top",
+    "printed"
+   ],
+   "scale.high_spacer": [
+    "Spacer",
+    "printed, 2 alike"
+   ],
+   "scale.bar": [
+    "Load cell",
+    "20 kg bar, 80 mm"
+   ],
+   "scale.low_spacer": [
+    "Spacer",
+    "under the fixed end"
+   ],
+   "scale.base": [
+    "Base",
+    "printed"
+   ],
+   "scale.feet": [
+    "Rubber feet",
+    "12 mm, stick-on, 8"
+   ],
+   "scale.catch": [
+    "Stop screw",
+    "M4 x 12 mm"
+   ]
+  }
+ }
+}

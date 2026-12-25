@@ -1,0 +1,10 @@
+partdown 3
+part "Rice" {
+  use jar = part("jar.part")
+  bought
+  mass 3000 g
+  color "#e7d9b0"
+  sketch plan on xy(3.2 mm) { fill = circle(d: jar.d - 5.6 mm) }
+  heap = extrude(plan, 110 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Spacer" {
+  use top = part("top.part")
+  use base = part("base.part")
+  material "PETG"
+  color "#e0913a"
+  made by print(walls: 4, infill: 100)
+  or made by laser, material "6061-T6"
+  let hole_a = (top.bar_l / 2 - top.near_x) / 2 - top.hole_in
+  let hole_b = (top.bar_l / 2 - top.near_x) / 2 - top.hole_out
+  // Lies under or over one end of the load cell, so that its middle is free to bend
+  sketch plan on xy {
+    plate = rect(top.bar_l / 2 - top.near_x, top.bar_w, corner: 0.5 mm)
+    outline = plate - repeat(circle(d: base.base_screw), at: [[hole_a, 0], [hole_b, 0]])
+  }
+  body = extrude(plan, top.spacer)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

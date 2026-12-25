@@ -1,0 +1,87 @@
+partdown 3
+part "Top" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA" (density: 1070 kg/m3)
+
+  // To make a smaller or larger scale from it, change this one size. The base follows.
+  param size = 200 mm in 150..240 mm "Platform, width and length"
+  param skin = 4 mm in 3..6 mm "Thickness of the top"
+  param rib_t = 4 mm in 3..6 mm "Thickness of the ribs"
+  // rough: usual sizes of a 20 kg bar load cell. Makers differ. Print the fit gauge first.
+  param bar_l = 80 mm in 74..86 mm "Load cell, length"
+  param bar_w = 12.7 mm in 12..15 mm "Load cell, width"
+  param bar_h = 12.7 mm in 12..15 mm "Load cell, height"
+  param hole_in = 20 mm in 15..26 mm "Load cell, end to its inner screw"
+  param hole_out = 5 mm in 4..10 mm "Load cell, end to its outer screw"
+  param top_screw = 4.5 mm in 3.5..5.6 mm "Hole for the screws into the load cell"
+  // why: below this gap an ordinary load touches the stops, far above it they protect nothing
+  param gap = 2.5 mm in 1.5..3.5 mm "Way down to the overload stops"
+
+  let half = size / 2
+  let bar_z = 15 mm
+  let rib_z = 15 mm
+  let boss_z = bar_z + bar_h
+  // why: at 14 mm of plastic above the load cell, and less, a strength check failed
+  param roof_t = 16 mm in 9..20 mm "Plastic above the load cell"
+  let skin_z = boss_z + 1.5 mm + roof_t - skin
+  let top_z = skin_z + skin
+  let near_x = bar_l / 2 - hole_in - 7 mm
+  param main_t = 7 mm in 4..9 mm "Thickness of the two ribs beside the load cell"
+  // Outer side of the walls that the base has beside the load cell, and the ribs of the top 2.5 mm outside them
+  param wall_t = 7 mm in 4..9 mm "Thickness of the walls beside the load cell"
+  let wall_y = bar_w / 2 + 3 mm + wall_t
+  let rib_y = wall_y + 2.5 mm + main_t / 2
+  // why: a raised seat failed a strength check at its corner. A loose spacer keeps the load cell clear instead, and leaves the plastic flat and thick
+  param spacer = 1.5 mm in 1..2.5 mm "Spacers at both ends of the load cell"
+  let roof_z = boss_z + spacer
+  // why: flat seats press the layers together. Countersinks pulled them apart in a strength check
+  let head_z = 5.4 mm
+  // Middle of each overload stop, right above a rubber foot
+  let stop_c = half - 20 mm
+
+  // Closed top, so that spills run off outside. It lies on the print bed.
+  sketch top_plan on xy(skin_z) { outline = rect(size, size, corner: 18 mm) }
+  top_skin = extrude(top_plan, skin)
+  // Skirt that reaches over the base and stiffens the edge
+  sketch skirt_plan on xy(6 mm) {
+    whole = rect(size, size, corner: 18 mm)
+    outline = whole - offset(whole, -3 mm)
+  }
+  skirt = extrude(skirt_plan, skin_z - 6 mm)
+  // Ribs that carry the container's weight to the load cell in the middle
+  sketch rib_plan on xy(rib_z) {
+    whole = rect(size - 2 mm, size - 2 mm, corner: 17 mm)
+    long_a = rect(size, main_t, center: [0, rib_y])
+    long_b = rect(size, main_t, center: [0, -rib_y])
+    cross_a = rect(rib_t, size, center: [near_x - rib_t / 2, 0])
+    cross_b = rect(rib_t, size, center: [bar_l / 2 + 8 mm, 0])
+    cross_c = rect(rib_t, size, center: [-near_x + rib_t / 2, 0])
+    cross_d = rect(rib_t, size, center: [-bar_l / 2 - 8 mm, 0])
+    side_a = rect(size, rib_t, center: [0, stop_c - 10 mm])
+    side_b = rect(size, rib_t, center: [0, 10 mm - stop_c])
+    slant_a = stroke([[-half, -half], [half, half]], width: rib_t)
+    slant_b = stroke([[-half, half], [half, -half]], width: rib_t)
+    // room for the load cell, which must bend freely
+    room = rect(bar_l + 13 mm, 2 * wall_y + 5 mm)
+    outline = (long_a + long_b + cross_a + cross_b + cross_c + cross_d + side_a + side_b + slant_a + slant_b - room) & whole
+  }
+  ribs = extrude(rib_plan, skin_z - rib_z)
+  // Thick roof above the load cell, which its free end is screwed to
+  sketch roof_plan on xy(roof_z) { roof = rect(bar_l + 18 mm, 2 * rib_y + main_t - 1 mm) }
+  roof = extrude(roof_plan, skin_z - roof_z)
+  // Pads that meet the stops when it is overloaded
+  sketch pad_plan on xy(rib_z) { pads = repeat(circle(d: 20 mm), at: mirrored([[stop_c, stop_c]], across: both)) }
+  pads = extrude(pad_plan, skin_z - rib_z)
+  soft_edge = chamfer(edges(top_skin.top, top_skin.sides), 1.2 mm)
+  screws = hole(top_skin.top, at: [[bar_l / 2 - hole_in, 0], [bar_l / 2 - hole_out, 0]], d: top_screw, counterbore_d: 13 mm, counterbore_depth: head_z)
+  seat_round = fillet(edges(screws, concave), 0.8 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame bar_seat = place(origin: [0, 0, boss_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame plug_a = place(origin: [bar_l / 2 - hole_in, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_b = place(origin: [bar_l / 2 - hole_out, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame platform = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(top_skin.top, at: [0, 0])
+}

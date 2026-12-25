@@ -1,0 +1,106 @@
+{
+ "model": "model.json",
+ "out": "docs/images/wall_unit",
+ "looks": {
+  "scale.base": "teal",
+  "scale.top": "white",
+  "scale.bar": "steel",
+  "scale.feet": "rubber",
+  "scale.inner_a": "rubber",
+  "scale.inner_b": "rubber",
+  "scale.plug_*": "blue",
+  "scale.catch": "metal",
+  "scale.*_spacer": "orange",
+  "jar": "frame",
+  "food": "cream",
+  "jar_lid": "blue",
+  "scale.case": "white",
+  "scale.lid": "white",
+  "scale.pack": "blue",
+  "scale.cover": "teal",
+  "scale.cell": "lipo",
+  "scale.charger": "board",
+  "scale.converter": "board",
+  "scale.radio": "xiao_radio",
+  "scale.button": "red"
+ },
+ "exploded": {
+  "axis": "-y",
+  "view": [
+   0.8,
+   -1,
+   0.5
+  ],
+  "hide": [
+   "jar",
+   "food",
+   "jar_lid",
+   "scale.base",
+   "scale.top",
+   "scale.bar",
+   "scale.feet",
+   "scale.inner_*",
+   "scale.plug_*",
+   "scale.catch",
+   "scale.*_spacer"
+  ],
+  "rows": [
+   "scale.pack",
+   [
+    "scale.cell",
+    "scale.charger"
+   ],
+   "scale.cover",
+   "scale.lid",
+   [
+    "scale.radio",
+    "scale.converter"
+   ],
+   [
+    "scale.case",
+    "scale.button"
+   ]
+  ],
+  "labels": {
+   "scale.pack": [
+    "Pack shell",
+    "printed, with the latch"
+   ],
+   "scale.cell": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "scale.charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "scale.cover": [
+    "Pack cover",
+    "printed, holds a contact",
+    "l"
+   ],
+   "scale.lid": [
+    "Lid",
+    "printed"
+   ],
+   "scale.radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, Wio-SX1262",
+    "l"
+   ],
+   "scale.converter": [
+    "HX711 board",
+    "load cell amplifier"
+   ],
+   "scale.case": [
+    "Case",
+    "printed, goes on the wall"
+   ],
+   "scale.button": [
+    "Push button",
+    "PBS-110, 7 mm thread"
+   ]
+  },
+  "gap": 3
+ }
+}

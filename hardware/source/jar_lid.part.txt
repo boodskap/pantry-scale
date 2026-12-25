@@ -1,0 +1,13 @@
+partdown 3
+part "Lid of the container" {
+  use jar = part("jar.part")
+  bought
+  mass 100 g
+  color "#5f9ea8"
+  sketch plan on xy(jar.h + 0.3 mm) { disc = circle(d: jar.d + 4 mm) }
+  disc = extrude(plan, 8 mm)
+  sketch grip_plan on disc.top { grip = circle(d: 40 mm) }
+  grip = extrude(grip_plan, 14 mm)
+  soft = chamfer(edges(disc.top, disc.sides), 2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

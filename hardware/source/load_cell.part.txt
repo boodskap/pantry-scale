@@ -1,0 +1,21 @@
+partdown 3
+part "Load cell" {
+  use top = part("top.part")
+  bought
+  designation "20 kg bar load cell YZC-133, 80 x 12.7 x 12.7 mm, four wires"
+  mass 32 g
+  color "#a7adb3"
+  // rough: outer size from sellers' pages, screw places from memory. The hollow is drawn as two joined holes.
+  sketch plan on xy { outline = rect(top.bar_l, top.bar_w) }
+  bar = extrude(plan, top.bar_h)
+  sketch hollow_plan on xz(top.bar_w / 2) {
+    a = circle(d: 9 mm, center: [-7 mm, top.bar_h / 2])
+    b = circle(d: 9 mm, center: [7 mm, top.bar_h / 2])
+    c = rect(14 mm, 4 mm, center: [0, top.bar_h / 2])
+    outline = a + b + c
+  }
+  hollow = cut(hollow_plan)
+  fixed_end = hole(bar.top, at: [[top.hole_in - top.bar_l / 2, 0], [top.hole_out - top.bar_l / 2, 0]], d: 4.2 mm)
+  free_end = hole(bar.top, at: [[top.bar_l / 2 - top.hole_in, 0], [top.bar_l / 2 - top.hole_out, 0]], d: 3.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,67 @@
+partdown 3
+part "Base" {
+  use top = part("top.part")
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA" (density: 1070 kg/m3)
+  param floor_t = 5 mm in 4..6 mm "Thickness of the floor"
+  // rough: many of these load cells have M5 threads at one end and M4 at the other
+  param base_screw = 5.5 mm in 3.5..5.6 mm "Hole for the screws into the load cell"
+  param cable = 6.4 mm in 4..8 mm "Slot for the cable"
+  // why: the outer feet touch first and keep it steady, the inner ones carry the weight once the base has sunk by this depth. With outer feet alone, a strength check failed.
+  param sink = 0.5 mm in 0.2..1 mm "Depth of the inner feet's seats"
+  let size = top.size - 10 mm
+  let half = size / 2
+  let c = top.stop_c
+  // why: right under the walls of the channel, because feet farther out bent its floor
+  let inner_y = 14 mm
+  let inner = [[28 mm, inner_y], [-28 mm, inner_y], [-28 mm, -inner_y], [28 mm, -inner_y]]
+
+  // It stays inside the skirt of the top, 2 mm clear of it
+  sketch floor_plan on xy { outline = rect(size, size, corner: 13 mm) }
+  floor = extrude(floor_plan, floor_t)
+  // Channel that the load cell lies in. It takes the twist of the one-sided fixing.
+  // why: a flat floor failed a strength check
+  sketch channel_plan on xy(1 mm) { channel = rect(top.bar_l + 12 mm, 2 * top.wall_y, corner: 2 mm) }
+  channel = extrude(channel_plan, top.bar_z - top.spacer - 1 mm)
+  sketch walls_plan on xy(8 mm) { walls = rect(top.bar_l + 12 mm, 2 * top.wall_y, corner: 2 mm) - rect(top.bar_l + 5 mm, top.bar_w + 6 mm, corner: 2 mm) }
+  walls = extrude(walls_plan, 17 mm)
+  // why: the sharp corner between floor and walls was where a strength check found it to fail first
+  channel_round = fillet(edges(channel, walls, concave), 2.8 mm)
+  // Ribs from the channel to the outer feet, for a container that is set down off centre
+  sketch rib_plan on xy(floor_t - 1 mm) {
+    slant_a = stroke([[-c, -c], [c, c]], width: 5 mm)
+    slant_b = stroke([[-c, c], [c, -c]], width: 5 mm)
+    room = rect(top.bar_l + 6 mm, 2 * top.wall_y - 4 mm)
+    outline = slant_a + slant_b - room
+  }
+  ribs = extrude(rib_plan, top.rib_z - top.gap - floor_t + 1 mm - 0.5 mm)
+  // Overload stops, right above the outer feet
+  sketch stop_plan on xy(1 mm) { stops = repeat(circle(d: 16 mm), at: mirrored([[c, c]], across: both)) }
+  stops = extrude(stop_plan, top.rib_z - top.gap - 1 mm)
+  // The screw that catches the free end of the load cell when it is overloaded.
+  // why: stops at the rim alone let the middle of the top bend and overload the load cell
+  let catch_x = top.bar_l / 2 - (top.hole_in + top.hole_out) / 2
+  catch_screw = hole(floor.bottom, at: [catch_x, 0], d: 3.6 mm, counterbore_d: 9 mm, counterbore_depth: 3 mm)
+  screws = hole(floor.bottom, at: [[top.hole_in - top.bar_l / 2, 0], [top.hole_out - top.bar_l / 2, 0]], d: base_screw, counterbore_d: 13 mm, counterbore_depth: 3.5 mm)
+  seat_round = fillet(edges(screws, concave), 0.8 mm)
+  // Shallow seats for the four inner feet around the load cell
+  sketch inner_plan on xy(sink) { seats = repeat(circle(d: 13 mm), at: inner) }
+  inner_seats = cut(inner_plan, depth: sink)
+  // Window for the load cell's wires
+  sketch window_plan on xz(40 mm) { window = rect(9 mm, 4 mm, center: [0, 17 mm], corner: 1.5 mm) }
+  window = cut(window_plan, depth: 40 mm)
+  // The cable lies in this slot, so that nothing touches the top
+  sketch cable_plan on xy(floor_t) { way = slot(from: [0, -22 mm], to: [0, -half - 10 mm], width: cable) }
+  cable_way = cut(cable_plan, depth: floor_t)
+  ties = hole(floor.top, at: [[-6 mm, -half + 14 mm], [6 mm, -half + 14 mm]], d: 3.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame bar_seat = place(origin: [0, 0, top.bar_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame catch_seat = place(origin: [catch_x, 0, 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame feet = spin(place(origin: [c, c, 0], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame inner_feet_a = spin(place(origin: [28 mm, inner_y, sink], z: [0, 0, -1], x: [1, 0, 0]), count: 2, about: z)
+  frame inner_feet_b = spin(place(origin: [-28 mm, inner_y, sink], z: [0, 0, -1], x: [1, 0, 0]), count: 2, about: z)
+  frame print_bed = place(floor.bottom, at: [0, 0])
+}

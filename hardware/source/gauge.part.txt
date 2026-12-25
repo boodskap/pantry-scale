@@ -1,0 +1,19 @@
+partdown 3
+part "Fit gauge, print first" {
+  use top = part("top.part")
+  use base = part("base.part")
+  material "PETG"
+  made by print(walls: 3, infill: 30)
+  // The load cell lies in the channel, with its threads over the four holes. The button's thread goes through the round hole beside it.
+  sketch plan on xy {
+    plate = rect(top.bar_l + 12 mm, 40 mm, corner: 4 mm)
+    m5 = repeat(circle(d: base.base_screw), at: [[top.hole_in - top.bar_l / 2, -8 mm], [top.hole_out - top.bar_l / 2, -8 mm]])
+    m4 = repeat(circle(d: top.top_screw), at: [[top.bar_l / 2 - top.hole_in, -8 mm], [top.bar_l / 2 - top.hole_out, -8 mm]])
+    button = circle(d: 7.2 mm, center: [0, 12 mm])
+    outline = plate - m5 - m4 - button
+  }
+  body = extrude(plan, 3 mm)
+  sketch rail_plan on body.top { rails = repeat(rect(top.bar_l, 3 mm), at: [[0, -8 mm + top.bar_w / 2 + 1.8 mm], [0, -8 mm - top.bar_w / 2 - 1.8 mm]]) }
+  rails = extrude(rail_plan, 3 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Rubber foot" {
+  bought
+  designation "Self-adhesive rubber foot, about 12 mm across and 3 mm high"
+  mass 1 g
+  color "#3c3f42"
+  sketch plan on xy { outline = circle(d: 12 mm) }
+  body = extrude(plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

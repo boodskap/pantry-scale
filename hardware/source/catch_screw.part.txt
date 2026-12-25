@@ -1,0 +1,12 @@
+partdown 3
+part "Stop screw" {
+  bought
+  designation "ISO 7045 M4 x 12"
+  color "#8d939a"
+  // Its thread is drawn at the size of the hole that it cuts its way into
+  sketch shank_plan on xy { shank = circle(d: 3.6 mm) }
+  shank = extrude(shank_plan, 12 mm)
+  sketch head_plan on xy { head = circle(d: 8 mm) }
+  head = extrude(head_plan, 3.1 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

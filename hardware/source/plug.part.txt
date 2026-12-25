@@ -1,0 +1,14 @@
+partdown 3
+part "Screw cover" {
+  use top = part("top.part")
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Closes the pocket above a screw, level with the platform, so that no flour or water collects there
+  sketch plan on xy { outline = circle(d: 12.6 mm) }
+  body = extrude(plan, 1.2 mm)
+  edge = chamfer(edges(body.bottom, body.sides), 0.3 mm)
+  frame seat = place(origin: [0, 0, 1.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

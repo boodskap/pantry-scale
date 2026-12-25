@@ -1,0 +1,10 @@
+partdown 3
+assembly "In use" {
+  use scale = assembly("main.asm")
+  use jar = part("jar.part")
+  use food = part("food.part")
+  use jar_lid = part("jar_lid.part")
+  joint stands = fixed(scale.top.platform, jar.home, same_way: true)
+  joint filled = fixed(jar.home, food.home, same_way: true)
+  joint covered = fixed(jar.home, jar_lid.home, same_way: true)
+}
