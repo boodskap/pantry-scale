@@ -131,6 +131,8 @@ The board replaces the wiring above and the HX711 board, because the HX711 chip 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/pantry_scale_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Files:** [`hardware/pcb`](hardware/pcb) is a KiCad 9 project. [`fabrication`](hardware/pcb/fabrication) holds the Gerber files for the board maker, the parts list, the placement file, the [schematic](hardware/pcb/fabrication/pantry_scale_schematic.pdf), the assembly drawing and the reports of the rule checks.
 
 **To order:** 2 layers, 1.6 mm thick, 65 × 29 mm, lead-free finish. Fill in the shop's part numbers yourself, and look at the maker's preview for each part's direction. You solder the sockets and the two radio boards by hand.
