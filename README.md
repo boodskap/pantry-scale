@@ -8,8 +8,8 @@ Tells you when to buy more rice, flour, dal or sugar. A small flat scale stays u
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept that a company can take and [make into a product](#to-make-this-a-product). The program compiles and its calculations are tested on a computer, and the strength of the printed parts has been simulated. Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the battery wiring before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
 ## What it does
 
